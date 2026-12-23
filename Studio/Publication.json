@@ -51,6 +51,17 @@
     "final_collection_delivery": false,
     "local_folder_scope": "Frozen manifest/Git artifact only. Local Reader currently has3600 unmanifested SF_DATALESS placeholders, zero reported blocks; preserved/unhydrated/excluded. Cause UNKNOWN; cleanup issue OPEN."
   },
+  "version_comparison_release": {
+    "state": "live_verification_pending",
+    "branch": "main",
+    "snapshot_commit": "61c672339f4a1f182fc5d831be1a5672f02baa69",
+    "workflow_run": "https://github.com/codesagar/nbc/actions/runs/51248691620",
+    "manifest": "Reader/.generated-reader.json",
+    "marker_sha256": "29ada7a5cbe78449d098651c69dc7ad71bff80c5cb227de1de8965706d8d9ff6",
+    "release_inventory": "Studio/Publications/reviewed-reader-versions-2026-12-22.json",
+    "scope": "Previously published October 31 and October 4 illustrated editions only; 70 primary defaults and 3 alternate defaults retained, 53 earlier primary editions and 3 earlier alternate editions added.",
+    "predeployment_check": "4252 files and 804785684 bytes matched the exact manifest; all 4022 prior URLs retained; all 130 HTML documents and 4175 local links and anchors validated; mobile-width navigation inspected."
+  },
   "previous_publications": [
     {
       "state": "published",
