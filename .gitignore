@@ -2,6 +2,10 @@
 __pycache__/
 *.pyc
 .venv/
+# Checkout-local work, exports and private reading copies.
+/tmp
+/output
+/Library/Originals/Native/
 # Frozen delivery copies and large archival packages remain local, unchanged.
 Productions/Library-Refinement/delivery-v*/
 # Keep the generated Reader tracked so a clone opens without a build step.

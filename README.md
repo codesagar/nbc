@@ -1,8 +1,8 @@
 # Neet & Buddy Chronicles
 
-**October 31, 2026 reader update:** [Read online](https://codesagar.github.io/nbc/) — 53 revised primary stories and all three complete alternatives are published, with 1,972 distinct illustrations across the reader. The other17 primary stories retain their previous versions while production continues. Every one of the4,022 deployed files was verified against the reviewed snapshot. This main-branch release updates the reader; expanded editable Markdown and production masters remain on the local production branch. Use **Publish reviewed reader snapshot** to deploy this checked snapshot. See [publication details](Studio/Publication.json).
+**Story version history:** Compare the October 4 illustrated edition with the October 31 Remastered edition where they differ. The October 31 links and the separate alternate retellings open as before. See [coverage and editions](Library/Editions.md) and [publication details](Studio/Publication.json).
 
-**[Read online](https://codesagar.github.io/nbc/)** · **[Open the offline reader](Reader/index.html)** — 70 stories, 1,972 illustrations, and three optional alternate tellings. Open it in a browser, or share the whole `Reader` folder. No installation is needed to read.
+**[Read online](https://codesagar.github.io/nbc/)** · **[Open the offline reader](Reader/index.html)** · **[Browse the source library](Library/README.md)**. Open the reader in a browser, or share the whole `Reader` folder. No installation is needed to read.
 
 For editing, sharing a ZIP, or publishing on GitHub Pages, start with **[the reader guide](Studio/Reader.md)**.
 
@@ -10,7 +10,7 @@ For editing, sharing a ZIP, or publishing on GitHub Pages, start with **[the rea
 |---|---|
 | Read and browse | [Reader/index.html](Reader/index.html): search, story groups, previous/next, reading preferences and saved progress. |
 | Edit a story or find source history | [Stories/README.md](Stories/README.md), the sole maintained story listing. Source Markdown keeps the complete narratives, variants and archival notes. |
-| Rebuild the reader | `python3 Studio/build_reader.py` after the one-time setup in [Reader](Studio/Reader.md). |
+| Build a public comparison candidate | Use `--version-release` after the setup in [Reader](Studio/Reader.md). |
 | Write or illustrate a new episode | [Writing](Studio/Writing.md), [Production](Studio/Production.md), and [Productions](Productions/README.md). |
 | Find original character references | [Characters](Characters/README.md) and [reference policies](Characters/reference-policy.json). |
 | Explore illustrated acting | [Assets](Assets/README.md): generated pose studies and their limitations. |

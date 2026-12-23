@@ -1,0 +1,28 @@
+{
+  "released": {
+    "current": {
+      "commit": "dafd1f4678efe1326dee55bf00df094b6c08c076",
+      "release_date": "2026-10-31",
+      "marker_sha256": "35596cb2b6937e95f53aeebc480a039e322c89fcc3dc63a94c3ddcc96d7b83a4",
+      "release_record": "Studio/Publications/reviewed-reader-53-2026-10-31.json",
+      "eligibility": "previously_published"
+    },
+    "archival": {
+      "commit": "8d0d7196068e758b28864b053a7a96d0cb30a1d8",
+      "release_date": "2026-10-04",
+      "marker_sha256": "1461cfdbaa5f860ed9377d39c6b7e81688ada272d4e6971c0955129bb1b8db6f",
+      "eligibility": "previously_published"
+    }
+  },
+  "originals": {
+    "eligibility": "excluded"
+  },
+  "recovered_candidates": {
+    "eligibility": "excluded",
+    "reason": "Verified capture is not verified original authorship; only tellings already in the pinned releases are displayed."
+  },
+  "working_only_integrations": {
+    "eligibility": "excluded",
+    "reason": "Working Reader and production records do not establish publication eligibility."
+  }
+}

@@ -1,5 +1,7 @@
 # Characters
 
+See the [public photo catalog](../Library/Photos/README.md) for navigation and checkout scope.
+
 Start with [Neet](Neet/README.md) or [Buddy](Buddy/README.md). Each page combines a small original-photo library, physical likeness guidance and the separately sourced personality notes. Original photo filenames remain unchanged so an image can be traced without guessing.
 
 For standing artwork, choose Neet **N19 + N29** or Buddy **B04 + B11 + B23**. For resting artwork, choose Neet **N33 + N25** or Buddy **B20 + B19**, adding **B30** only for the low gray bed and chin-down rest. Open the originals, use complementary views for hidden regions, and copy the chosen entries from [reference-policy.json](reference-policy.json) into the production's single record. It holds SHA-256 identities, allowed uses and the complete effective restrictions, including archive evidence pointers. A matching hash establishes unchanged bytes; it does not establish likeness, provenance or owner approval.

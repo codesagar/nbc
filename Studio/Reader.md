@@ -8,6 +8,18 @@ Double-click `index.html` at the top of the project, or open [Reader/index.html]
 
 The reader omits production and archival notes. Narrative epilogues and emotional endings stay intact. The three complete alternate tellings have their own optional pages. Two abbreviated-version descriptions remain in the editorial source rather than interrupting the reading experience. The order comes from [the sole story shelf](../Stories/README.md).
 
+## Compare published editions
+
+On a story page, **Story version history** shows the main editions from oldest to newest, with published alternate retellings in a separate group. The index, existing story and alternate URLs, and previous/next links still open the October 31 snapshot. Its 17 unchanged primaries have a single edition label. The earlier October 4 illustrated versions are available on 53 primary-story routes and three alternate routes. The comparison contains 129 reading pages; the links work offline and without JavaScript.
+
+To generate a fresh comparison candidate after setting up Python below:
+
+```sh
+python Studio/build_reader.py --version-release output/reader-versions/release-candidate
+```
+
+Use a full Git checkout and a fresh destination under ignored `output/`. The [release pins](reader/versions.json) identify the two previously published Git snapshots. The build never reads `Stories/`, production art or private intake, and does not replace the checked-in Reader. `python Studio/library.py verify` checks the public checkout. Archive and recovery commands require the separately held private archive and its manifest; local intake and machine-specific storage configuration are outside this checkout.
+
 ## Share with a reader
 
 Send the ready-made reader ZIP, or zip the entire `Reader` folder. After extracting it, open `index.html`. It contains all reading pages and optimized illustrations, with no external fonts, services or image requests. The full-resolution originals remain in the working library.
@@ -45,14 +57,14 @@ Open the reader and check the affected pages. Commit both the source edits and r
 
 ## Publish on GitHub Pages
 
-The prepared workflow publishes only `Reader/`. The Markdown, original photos, prompts and production history are not part of the Pages website; their visibility follows the repository's own visibility setting.
+The **Publish reviewed reader snapshot** workflow verifies the exact release inventory and manifest before uploading only `Reader/`. It does not rebuild from the working story shelf. Source-repository visibility is separate from Pages.
 
-1. Push the working repository to your chosen GitHub repository, including the `.github` folder.
+1. Commit and push only the audited reader artifact and release controls authorized for publication.
 2. In that repository, open **Settings → Pages → Build and deployment → Source**, and choose **GitHub Actions**.
-3. Open **Actions → Publish reader → Run workflow**. The workflow rebuilds the reader from the current source, checks its links and uploads just that folder.
-4. When deployment completes, GitHub displays the website URL. Run the workflow again whenever you want to publish updated stories.
+3. Open **Actions → Publish reviewed reader snapshot → Run workflow** for the audited `main` commit.
+4. When deployment completes, check the live files against the recorded manifest and record the run in [Publication.json](Publication.json).
 
-The site is live at `https://codesagar.github.io/nbc/` as of October 4, 2026. The entire source repository is public with the owner’s explicit authorization. Nothing new is published merely by editing or rebuilding locally: push the updated source and reader to `main`, then run **Actions → Publish reader → Run workflow** to update the website. See [Publication.json](Publication.json) for the verified deployment and release records.
+The site is [codesagar.github.io/nbc](https://codesagar.github.io/nbc/). The older **Publish reader** workflow rebuilds from the historical authoring shelf and does not deploy the reviewed comparison.
 
 GitHub instructions: [configure a Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [official Pages deployment action](https://github.com/actions/deploy-pages).
 

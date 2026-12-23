@@ -17,6 +17,9 @@ IMAGE_SETTINGS = 'webp-1600-q90-thumb560-q82-v1'
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
+def full_file_hashes(paths):
+    return [sha(path) for path in paths]
+
 def clean_story(text):
     """Cut only named archival sections; narrative epilogues are story text."""
     hit = CUT.search(text)
@@ -127,7 +130,10 @@ def verify_site(folder):
             u = urlsplit(target)
             if u.scheme or u.netloc or u.path.startswith('/'):
                 failures.append(f'{p.name}: nonportable target {target}'); continue
-            if u.path and not (p.parent/unquote(u.path)).is_file(): failures.append(f'{p.name}: missing {target}')
+            if u.path:
+                path = (p.parent/unquote(u.path)).resolve()
+                if not path.is_relative_to(folder.resolve()) or not path.is_file():
+                    failures.append(f'{p.name}: missing or out-of-scope target {target}')
         if re.search(r'/Users/|Refinement record|Provenance and editorial notes|\.\.\/Productions/',p.read_text()):
             failures.append(f'{p.name}: archival content leaked')
     if failures: raise ValueError('\n'.join(failures))
@@ -229,7 +235,18 @@ def package(path):
     print(f'ZIP verified: {target} ({target.stat().st_size/1e6:.1f} MB)')
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');parser.add_argument('--zip',metavar='PATH');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__)
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--check',action='store_true')
+    mode.add_argument('--version-release',type=Path,metavar='PATH',help='Compare only previously released editions')
+    parser.add_argument('--zip',metavar='PATH')
+    args=parser.parse_args()
+    if args.version_release:
+        if args.zip:
+            parser.error('Version builds have a separate output and cannot ZIP the working Reader')
+        from reader_versions import build_version_reader
+        build_version_reader(args.version_release)
+        raise SystemExit
     if args.check:print(f'PASS: {verify_site(OUT)} portable HTML pages; local links and assets resolve.')
     else:build()
     if args.zip:package(args.zip)

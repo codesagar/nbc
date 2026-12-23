@@ -28,6 +28,8 @@ def files(root):
         rel = p.relative_to(root)
         if any(part in {'.git', '.venv', '__pycache__'} for part in rel.parts):
             return False
+        if rel.parts[0] in {'tmp', 'output'} or rel.parts[:3] == ('Library', 'Originals', 'Native'):
+            return False
         if len(rel.parts) > 2 and rel.parts[:2] == ('Productions', 'Library-Refinement') and re.fullmatch(r'delivery-v[0-9]+', rel.parts[2]):
             return False
         return p.name != '.DS_Store' and rel.as_posix() != CONTROL
@@ -116,6 +118,8 @@ def archive_info(root):
     info = control['recovery']
     archive = (root / info['archive']).resolve()
     manifest = (root / info['manifest']).resolve()
+    if not archive.is_file() or not manifest.is_file():
+        raise ValueError('Archive commands require the separately held original archive and its manifest')
     if sha(manifest) != info['manifest_sha256']:
         raise ValueError('Recovery manifest identity mismatch')
     entries = {e['path']: e for e in json.loads(manifest.read_text())['entries']}
@@ -130,6 +134,8 @@ def recover(root, original, destination):
     dest = Path(destination).resolve()
     if dest == root.resolve() or root.resolve() in dest.parents:
         raise ValueError('Restore outside the active collection, then intentionally intake material')
+    if dest.is_relative_to((root.parent / 'Archive').resolve()):
+        raise ValueError('Restore outside the immutable Archive')
     if dest.exists():
         raise ValueError('Recovery destination already exists')
     # Extract bytes only: no archive paths, symlinks or shell instructions are executed.

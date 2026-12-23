@@ -8,11 +8,14 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Verify exact independently reviewed snapshot
-        run: python3 Studio/Publications/verify-reviewed-reader.py
+        run: python3 Studio/Publications/verify-reviewed-versions.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: Reader
